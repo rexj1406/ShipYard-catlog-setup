@@ -1,0 +1,85 @@
+:root {
+  --ink: #202b30;
+  --muted: #727d80;
+  --paper: #faf9f5;
+  --green: #315d50;
+  --line: #e4e5df;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
+a { color: inherit; text-decoration: none; }
+main { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+.site-header { border-bottom: 1px solid var(--line); }
+.nav-shell { display: flex; width: min(1120px, calc(100% - 48px)); height: 70px; align-items: center; justify-content: space-between; margin: 0 auto; }
+.brand { color: var(--green); font-family: Georgia, serif; font-size: 20px; font-weight: 700; }
+.nav-link { color: var(--muted); font-size: 13px; }
+
+.hero {
+  display: grid;
+  min-height: 470px;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 65px;
+  padding: 45px 0;
+}
+.hero-copy { padding-left: 20px; }
+.eyebrow { display: flex; align-items: center; gap: 9px; margin: 0; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 1.4px; }
+.eyebrow > span { width: 7px; height: 7px; border-radius: 50%; background: #d28756; }
+.hero h1 { margin: 22px 0 16px; font-family: Georgia, serif; font-size: clamp(58px, 7vw, 82px); font-weight: 400; letter-spacing: -4px; line-height: .98; }
+.hero h1 em { color: var(--green); }
+.hero-description { max-width: 390px; color: var(--muted); font-size: 15px; line-height: 1.8; }
+.hero-link { display: inline-flex; min-height: 46px; align-items: center; gap: 18px; margin-top: 20px; padding: 0 17px; border: 1px solid var(--green); border-radius: 4px; color: var(--green); font-size: 12px; font-weight: 700; }
+.hero-link:hover { background: var(--green); color: white; }
+.hero-art { position: relative; display: grid; min-height: 330px; overflow: hidden; place-items: center; background: #e7ede7; }
+.hero-art::before, .hero-art::after { position: absolute; width: 240px; height: 240px; border: 1px solid rgba(49,93,80,.15); border-radius: 50%; content: ""; }
+.hero-art::after { width: 310px; height: 310px; }
+.hero-art small { position: absolute; top: 24px; left: 24px; color: var(--green); font-size: 9px; font-weight: 700; letter-spacing: 1.5px; }
+.hero-art > span { position: relative; z-index: 1; font-size: 150px; filter: drop-shadow(0 18px 10px rgba(32,43,48,.12)); transform: rotate(-8deg); }
+
+.catalog { padding: 30px 0 70px; scroll-margin-top: 20px; }
+.catalog-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 24px; padding-bottom: 17px; border-bottom: 1px solid var(--line); }
+.catalog-heading h2 { margin: 7px 0 0; font-family: Georgia, serif; font-size: 34px; font-weight: 400; }
+.catalog-count { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 1.2px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
+.product-card { overflow: hidden; border: 1px solid var(--line); background: white; transition: transform 180ms ease, box-shadow 180ms ease; }
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(32,43,48,.09); }
+.product-art { position: relative; display: grid; min-height: 205px; place-items: center; }
+.product-art::before, .product-art::after { position: absolute; width: 138px; height: 138px; border: 1px solid rgba(32,43,48,.12); border-radius: 50%; content: ""; }
+.product-art::after { width: 182px; height: 182px; }
+.product-emoji { position: relative; z-index: 1; font-size: 76px; filter: drop-shadow(0 12px 8px rgba(32,43,48,.12)); }
+.product-arrow { position: absolute; z-index: 1; top: 13px; right: 14px; display: grid; width: 28px; height: 28px; place-items: center; border-radius: 50%; background: rgba(255,255,255,.8); }
+.product-info { padding: 17px; }
+.product-category { color: var(--green); font-size: 9px; font-weight: 750; letter-spacing: 1.15px; text-transform: uppercase; }
+.product-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 7px; }
+.product-title-row h2 { margin: 0; font-family: Georgia, serif; font-size: 21px; font-weight: 500; }
+.product-title-row strong { color: var(--green); font-size: 13px; }
+.product-info p { margin: 9px 0 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+
+.detail-shell { padding: 42px 0 70px; }
+.back-link { color: var(--muted); font-size: 12px; }
+.detail { display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: 70px; margin-top: 30px; }
+.detail-art { display: grid; min-height: 460px; overflow: hidden; place-items: center; }
+.detail-art span { font-size: 180px; filter: drop-shadow(0 20px 12px rgba(32,43,48,.14)); }
+.detail-info h1 { margin: 10px 0 5px; font-family: Georgia, serif; font-size: 58px; font-weight: 400; letter-spacing: -2px; }
+.detail-tagline { color: var(--muted); font-size: 15px; }
+.detail-price { display: block; margin: 22px 0; color: var(--green); font-size: 22px; }
+.detail-description { padding: 20px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.8; }
+.detail-info h2 { font-family: Georgia, serif; font-size: 23px; font-weight: 400; }
+.detail-info ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0; color: var(--muted); font-size: 12px; list-style: none; }
+.detail-info li::before { margin-right: 8px; color: var(--green); content: "—"; }
+.not-found { display: grid; min-height: 70vh; place-items: center; align-content: center; text-align: center; }
+.not-found h1 { margin: 14px 0 8px; font-family: Georgia, serif; font-size: 48px; font-weight: 400; }
+.not-found > p:not(.eyebrow) { color: var(--muted); }
+
+@media (max-width: 760px) {
+  main { width: calc(100% - 32px); }
+  .hero { grid-template-columns: 1fr; gap: 30px; padding: 40px 0; }
+  .hero-copy { padding-left: 0; }
+  .hero h1 { font-size: 54px; }
+  .hero-art { min-height: 270px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .detail { grid-template-columns: 1fr; gap: 30px; }
+  .detail-art { min-height: 340px; }
+}
